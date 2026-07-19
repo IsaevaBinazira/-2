@@ -108,22 +108,132 @@ const gmailResult = document.querySelector('#gmail_result');
 
 // промис 
 
-new Promise((resolve, reject) => {
-    reject();
-})
-.then(
-    () => {
-        console.log("промис исполнился");
-    },
-    () => {
-        console.log("промис провалился");
-    }
-)
-.then(
-    () => {
-        console.log("второй промис исполнился");
-    },
-    () => {
-        console.log("второй промис провалился");
-    }
-); 
+// new Promise((resolve, reject) => {
+//     reject();
+// })
+// .then(
+//     () => {
+//         console.log("промис исполнился");
+//     },
+//     () => {
+//         console.log("промис провалился");
+//     }
+// )
+// .then(
+//     () => {
+//         console.log("второй промис исполнился");
+//     },
+//     () => {
+//         console.log("второй промис провалился");
+//     }
+// ); 
+
+
+
+
+// 20.07.26 дз 
+// 1)
+
+// function delay(value, ms, shouldFail = false) {
+//   return new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//       shouldFail
+//         ? reject(new Error(`Ошибка при обработке: ${value}`))
+//         : resolve(value);
+//     }, ms);
+//   });
+// }
+
+// delay(1, 500)
+//   .then((value) => {
+//     console.log('Первый delay', value);
+//     return delay(value + 1, 500, true); 
+//   })
+//   .then((value) => {
+//     console.log('Второй шаг не выполнится', value);
+//     return delay(value + 1, 500);
+//   })
+//   .then((value) => {
+//     console.log('Третий delay', value);
+//   })
+//   .catch((error) => {
+//     console.error('Ошибка перехвачена', error.message);
+//   })
+//   .finally(() => {
+//     console.log('Цепочка завершена');
+//   });
+
+
+//   2)
+
+// function delay(value, ms, shouldFail = false) {
+//   return new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//       if (shouldFail) {
+//         reject(new Error(`Ошибка при обработке: ${value}`));
+//       } else {
+//         resolve(value);
+//       }
+//     }, ms);
+//   });
+// }
+
+// async function runDelays() {
+//   try {
+//     const firstValue = await delay(1, 500);
+//     console.log('Первый delay:', firstValue);
+
+//     const secondValue = await delay(firstValue + 1, 500, true);
+//     console.log('Второй delay:', secondValue);
+
+//     const thirdValue = await delay(secondValue + 1, 500);
+//     console.log('Третий delay:', thirdValue);
+//   } catch (error) {
+//     console.log('Ошибка:', error.message);
+//   } finally {
+//     console.log('Цепочка завершена');
+//   }
+// }
+
+// runDelays();
+
+
+
+// async function secondTask() {
+//   let values = [1, 2, 3, 4];
+//   let result = [];
+
+//   for (let i = 0; i < values.length; i++) {
+//     let currentValue = values[i];
+
+//     try {
+//       let randomError = Math.random() > 0.7;
+
+//       let processedValue = await delay(currentValue, 500, randomError);
+
+//       result.push({
+//         value: processedValue,
+//         error: null
+//       });
+
+//       console.log('Успешно обработали:', processedValue);
+//     } catch (error) {
+//       result.push({
+//         value: currentValue,
+//         error: error.message
+//       });
+
+//       console.log('Ошибка для значения', currentValue, ':', error.message);
+//     }
+//   }
+
+//   console.log('Итоговый массив:', result);
+
+//   return result;
+// }
+
+// secondTask();
+
+
+
+// 3)

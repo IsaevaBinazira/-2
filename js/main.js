@@ -3,8 +3,6 @@
 const buttonsColor = document.querySelectorAll('.btn-color')
 const javaScript = document.querySelector('#js-color')
 
-console.log ('Hello, World!')
-
 const generateRandomColor = () => {
     const hexCodes = '0123456789ABCDEF'
     let color = ''

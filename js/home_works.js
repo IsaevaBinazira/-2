@@ -237,3 +237,109 @@ const gmailResult = document.querySelector('#gmail_result');
 
 
 // 3)
+
+// 1
+// async function promiseAllExample() {
+//   try {
+//     let result = await Promise.all([
+//       delay('Первый', 1000),
+//       delay('Второй', 500),
+//       delay('Третий', 1500, true), 
+//       delay('Четвёртый', 2000)
+//     ]);
+
+//     console.log(result);
+//   } catch (error) {
+//     console.log('Ошибка Promise.all:', error.message);
+//   }
+// }
+
+// promiseAllExample();
+
+
+// 2
+// async function allSettledExample() {
+//   let result = await Promise.allSettled([
+//     delay('Первый', 1000),
+//     delay('Второй', 500),
+//     delay('Третий', 1500, true), // ошибка
+//     delay('Четвёртый', 2000)
+//   ]);
+
+//   let succeeded = [];
+//   let failed = [];
+
+//   for (let i = 0; i < result.length; i++) {
+//     if (result[i].status === 'fulfilled') {
+//       succeeded.push(result[i].value);
+//     } else {
+//       failed.push(result[i].reason.message);
+//     }
+//   }
+
+//   console.log('Успешные:', succeeded);
+//   console.log('Ошибки:', failed);
+// }
+
+// allSettledExample();
+
+
+// 3 
+// async function raceExample() {
+//   try {
+//     let result = await Promise.race([
+//       delay('Полезный результат', 2000),
+//       delay('Таймаут', 500, true)
+//     ]);
+
+//     console.log(result);
+//   } catch (error) {
+//     console.log('Ошибка Promise.race:', error.message);
+//   }
+// }
+
+// raceExample();
+
+
+
+
+
+// 23.07.26
+// Карточки персонажей
+
+const charactersList = document.querySelector(".characters-list");
+
+async function getCharacters() {
+    const response = await fetch("../data/characters.json");
+    const characters = await response.json();
+
+    characters.forEach((person) => {
+        charactersList.innerHTML += `
+            <div class="character-card">
+                <img src="${person.person_photo}" alt="${person.name}">
+                <h2>${person.name}</h2>
+                <p>Возраст: ${person.age}</p>
+            </div>
+        `;
+    });
+}
+
+getCharacters();
+
+
+
+// Fetch запрос bio.json
+
+async function getBio() {
+    try {
+        const response = await fetch("../data/bio.json");
+        const bio = await response.json();
+
+        console.log(bio);
+    } catch (error) {
+        console.error("Ошибка:", error);
+    }
+}
+
+getBio();
+

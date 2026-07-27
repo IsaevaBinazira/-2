@@ -307,39 +307,111 @@ const gmailResult = document.querySelector('#gmail_result');
 // 23.07.26
 // Карточки персонажей
 
-const charactersList = document.querySelector(".characters-list");
+// const charactersList = document.querySelector(".characters-list");
 
-async function getCharacters() {
-    const response = await fetch("../data/characters.json");
-    const characters = await response.json();
+// async function getCharacters() {
+//     const response = await fetch("../data/characters.json");
+//     const characters = await response.json();
 
-    characters.forEach((person) => {
-        charactersList.innerHTML += `
-            <div class="character-card">
-                <img src="${person.person_photo}" alt="${person.name}">
-                <h2>${person.name}</h2>
-                <p>Возраст: ${person.age}</p>
-            </div>
-        `;
-    });
-}
+//     characters.forEach((person) => {
+//         charactersList.innerHTML += `
+//             <div class="character-card">
+//                 <img src="${person.person_photo}" alt="${person.name}">
+//                 <h2>${person.name}</h2>
+//                 <p>Возраст: ${person.age}</p>
+//             </div>
+//         `;
+//     });
+// }
 
-getCharacters();
+// getCharacters();
 
 
 
 // Fetch запрос bio.json
 
-async function getBio() {
-    try {
-        const response = await fetch("../data/bio.json");
-        const bio = await response.json();
+// async function getBio() {
+//     try {
+//         const response = await fetch("../data/bio.json");
+//         const bio = await response.json();
 
-        console.log(bio);
-    } catch (error) {
-        console.error("Ошибка:", error);
+//         console.log(bio);
+//     } catch (error) {
+//         console.error("Ошибка:", error);
+//     }
+// }
+
+// getBio();
+
+// 27.07.26
+
+// 1)
+// async function sendData() {
+//     const consentCheckbox = document.querySelector('#consent');
+//     if (!consentCheckbox.checked) {
+//         alert('Пожалуйста, согласитесь на обработку данных.');
+//         return;
+//     }
+//  const formData = {
+//     name: document.querySelector('#name').value,
+//     email: document.querySelector('#email').value,
+//     password: document.querySelector('#password').value,
+//     age: document.querySelector('#age').value,
+//     bio: document.querySelector('#bio').value,
+//     gender: document.querySelector('#gender').value
+// };
+//  try {
+//   const response = await fetch('https://jsonplaceholder.typicode.com/posts', {
+//    method: 'POST',
+//     headers: {
+//    'Content-Type': 'application/json'
+//      },
+//      body: JSON.stringify(formData)
+//         });
+
+//         if (!response.ok) {
+//             throw new Error('Ошибка при отправке данных');
+//         }
+//  const result = await response.json();
+//      console.log('Данные успешно отправлены:', result);
+//     } catch (error) {
+//     console.error('Ошибка:', error);
+//     }
+// }
+
+// const submitButton = document.querySelector('#submit');
+// submitButton.addEventListener('click', (event) => {
+//     event.preventDefault();
+//     sendData(); 
+// });
+// 2)
+async function sendFormData() {
+const consent = document.querySelector("#consent");
+if (!consent.checked) {
+        alert("Поставьте галочку.");
+        return;
     }
-}
+ const form = document.querySelector(".homework_form");
+const formData = new FormData(form);
+try {
+ const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
+   method: "POST",
+   body: formData
+        });
+     if (!response.ok) {
+            throw new Error("Ошибка сервера");
+        }
 
-getBio();
+ const data = await response.json();
+ console.log("Успех");
+ console.log(data);
+   } catch (error) {
+console.log("Произошла ошибка");
+console.log(error);
+}
+}
+submit.addEventListener("click", function (event) {
+    event.preventDefault();
+    sendFormData();
+});
 

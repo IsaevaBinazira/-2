@@ -227,3 +227,83 @@
     height: 100%;
     object-fit: cover;
 }
+.form_block {
+    background: #000000;
+    padding: 60px 0;
+}
+
+.homework_form {
+    width: 450px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #000;
+    border: 2px solid orange;
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.homework_form label {
+    color: orange;
+    font-size: 28px;
+    text-align: center;
+    
+}
+
+.homework_form input,
+.homework_form textarea,
+.homework_form select {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    background: #111;
+    color: white;
+    border: 2px solid orange;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.homework_form textarea {
+    height: 120px;
+    resize: none;
+}
+
+.homework_form select {
+    cursor: pointer;
+}
+
+.homework_form input:focus,
+.homework_form textarea:focus,
+.homework_form select:focus {
+    outline: none;
+    box-shadow: 0 0 10px orange;
+}
+.homework_form label:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    text-align: left;
+    line-height: 1.4;
+}
+
+.homework_form input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: orange;
+    flex-shrink: 0;
+}
+#submit {
+    background: orange;
+    color: black;
+    font-size: 20px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
